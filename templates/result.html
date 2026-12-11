@@ -1,593 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Prediction Result</title>
-
-    <!-- Main stylesheet -->
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
-    <!-- Result page stylesheet -->
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='result.css') }}">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Health Analysis | LifeStyle AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
 </head>
-
-
 <body class="result-page">
-
-
-<div class="dashboard">
-
-
-    <!-- ================================================= -->
-    <!-- HEADER -->
-    <!-- ================================================= -->
-
-    <div class="dashboard-header">
-
-        <div>
-
-            <span class="small-label">
-                AI HEALTH ASSESSMENT
-            </span>
-
-            <h1>
-                Sleep Health Analysis
-            </h1>
-
-            <p>
-                Explainable AI powered prediction dashboard
-            </p>
-
+    <header class="result-topbar">
+        <div class="dashboard-shell result-nav">
+            <a class="brand" href="/">
+                <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg></span>
+                <span><strong>LifeStyle AI</strong><small>Health intelligence</small></span>
+            </a>
+            <a class="button button-secondary dashboard-home" href="/">
+                <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+                New assessment
+            </a>
         </div>
+    </header>
 
-        <div class="xai-badge">
-            SHAP • XAI
-        </div>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- SUMMARY CARDS -->
-    <!-- ================================================= -->
-
-    <div class="summary-grid">
-
-
-        <!-- PREDICTION -->
-
-        <div class="summary-card">
-
-            <span class="card-label">
-                PREDICTED CONDITION
-            </span>
-
-            <h2 style="color: {{ color }};">
-
-                {{ prediction }}
-
-            </h2>
-
-            <span
-                class="risk-badge"
-                style="
-                    color: {{ color }};
-                    background: {{ color }}15;
-                ">
-
-                {{ risk }} Risk
-
-            </span>
-
-        </div>
-
-
-        <!-- CONFIDENCE -->
-
-        <div class="summary-card">
-
-            <span class="card-label">
-                MODEL CONFIDENCE
-            </span>
-
-            <h2>
-                {{ confidence }}%
-            </h2>
-
-            <div class="progress">
-
-                <div
-                    class="progress-fill"
-                    style="
-                        width: {{ confidence }}%;
-                        background: {{ color }};
-                    ">
-                </div>
-
-            </div>
-
-            <small>
-                Confidence of the Random Forest prediction.
-            </small>
-
-        </div>
-
-
-        <!-- RISK SCORE -->
-
-        <div class="summary-card">
-
-            <span class="card-label">
-                RISK SCORE
-            </span>
-
-            <h2>
-
-                {{ score }}
-
-                <small>/100</small>
-
-            </h2>
-
-            <div class="progress">
-
-                <div
-                    class="progress-fill"
-                    style="
-                        width: {{ score }}%;
-                        background: {{ color }};
-                    ">
-                </div>
-
-            </div>
-
-            <small>
-                Overall model-based risk indicator.
-            </small>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- MAIN CONTENT -->
-    <!-- ================================================= -->
-
-    <div class="main-grid">
-
-
-        <!-- ================================================= -->
-        <!-- SHAP CHART -->
-        <!-- ================================================= -->
-
-        <div class="panel shap-panel">
-
-            <div class="panel-header">
-
-                <div>
-
-                    <h2>
-                        🔍 SHAP Feature Impact
-                    </h2>
-
-                    <p>
-                        Factors influencing the prediction
-                    </p>
-
-                </div>
-
-                <span class="xai-small">
-                    XAI
-                </span>
-
-            </div>
-
-
-            <!-- LEGEND -->
-
-            <div class="legend">
-
-                <span class="increase">
-                    ↑ Increased influence
-                </span>
-
-                <span class="decrease">
-                    ↓ Reduced influence
-                </span>
-
-            </div>
-
-
-            <!-- SHAP CHART -->
-
-            <div
-                id="shapChart"
-                class="shap-chart">
-
-                {% for item in feature_impact %}
-
-                <div class="shap-row">
-
-                    <div class="shap-name">
-
-                        {{ item.display_name }}
-
-                    </div>
-
-
-                    <div class="shap-track">
-
-                        <div class="shap-zero"></div>
-
-
-                        {% if item.value >= 0 %}
-
-                        <div
-                            class="shap-bar positive"
-                            data-value="{{ item.absolute }}"
-                            data-max="">
-                        </div>
-
-                        {% else %}
-
-                        <div
-                            class="shap-bar negative"
-                            data-value="{{ item.absolute }}"
-                            data-max="">
-                        </div>
-
-                        {% endif %}
-
-                    </div>
-
-
-                    <div
-                        class="
-                            shap-value
-                            {% if item.value >= 0 %}
-                                positive-text
-                            {% else %}
-                                negative-text
-                            {% endif %}
-                        ">
-
-                        {% if item.value >= 0 %}
-                            +
-                        {% endif %}
-
-                        {{ "%.3f"|format(item.value) }}
-
-                    </div>
-
-                </div>
-
-                {% endfor %}
-
-            </div>
-
-
-            <!-- SHAP EXPLANATION -->
-
-            <div class="shap-info">
-
-                <strong>
-                    What does this mean?
-                </strong>
-
-                <p>
-                    SHAP explains how each individual
-                    feature contributes to the model's
-                    prediction. Larger absolute SHAP
-                    values indicate stronger influence.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- RIGHT SIDE -->
-        <!-- ================================================= -->
-
-        <div class="right-column">
-
-
-            <!-- KEY FACTORS -->
-
-            <div class="panel">
-
-                <div class="panel-header">
-
-                    <div>
-
-                        <h2>
-                            💡 Key Factors
-                        </h2>
-
-                        <p>
-                            Main factors identified by SHAP
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="factor-list">
-
-                    {% for reason in reasons %}
-
-                    <div class="factor">
-
-                        <div class="factor-number">
-                            {{ loop.index }}
-                        </div>
-
-                        <p>
-                            {{ reason }}
-                        </p>
-
-                    </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
-
-            <!-- RECOMMENDATIONS -->
-
-            <div class="panel recommendation-panel">
-
-                <div class="panel-header">
-
-                    <div>
-
-                        <h2>
-                            🌱 Personalized Guidance
-                        </h2>
-
-                        <p>
-                            Lifestyle suggestions based on
-                            influential features
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <div class="recommendation-list">
-
-                    {% for tip in tips %}
-
-                    <div class="recommendation">
-
-                        <span>
-                            ✓
-                        </span>
-
-                        <p>
-                            {{ tip }}
-                        </p>
-
-                    </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- AI HEALTH ASSISTANT -->
-    <!-- ================================================= -->
-
-    <div class="panel chatbot-panel">
-
-        <div class="panel-header">
-
+    <main class="dashboard-shell dashboard">
+        <section class="dashboard-header">
             <div>
+                <span class="eyebrow"><span class="eyebrow-dot"></span>Assessment complete</span>
+                <h1>Your personalized health analysis</h1>
+                <p>AI-powered prediction with explainable factor analysis.</p>
+            </div>
+            <div class="completion-pill">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                Analysis complete
+            </div>
+        </section>
 
-                <h2>
-                    🤖 AI Health Assistant
-                </h2>
-
-                <p>
-                    Ask questions about your prediction and lifestyle.
-                </p>
-
+        <section class="prediction-overview">
+            <div class="prediction-main" style="--risk-color: {{ color }};">
+                <div class="prediction-copy">
+                    <span class="card-kicker">Predicted sleep condition</span>
+                    <h2>{{ prediction }}</h2>
+                    <span class="risk-badge">{{ risk }} Risk</span>
+                    <p>Your assessment result is based on the lifestyle and health inputs provided.</p>
+                </div>
+                <div class="risk-progress" style="--progress: {{ score }};">
+                    <div class="progress-ring">
+                        <span><strong>{{ score }}</strong><small>/100</small></span>
+                    </div>
+                    <span class="progress-label">Risk score</span>
+                </div>
             </div>
 
-            <span class="xai-small">
-                GROQ AI
-            </span>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- SUGGESTED QUESTIONS -->
-        <!-- ================================================= -->
-
-        <div class="chat-suggestions">
-
-            <button
-                type="button"
-                class="suggestion-btn"
-                onclick="askSuggestedQuestion('Why did I get this prediction?')">
-
-                Why did I get this prediction?
-
-            </button>
-
-
-            <button
-                type="button"
-                class="suggestion-btn"
-                onclick="askSuggestedQuestion('What lifestyle changes should I make?')">
-
-                What lifestyle changes should I make?
-
-            </button>
-
-
-            <button
-                type="button"
-                class="suggestion-btn"
-                onclick="askSuggestedQuestion('Can you explain my SHAP factors simply?')">
-
-                Explain my SHAP factors
-
-            </button>
-
-        </div>
-
-
-        <!-- ================================================= -->
-        <!-- CHAT MESSAGES -->
-        <!-- ================================================= -->
-
-        <div
-            id="chatMessages"
-            class="chat-messages">
-
-            <div class="chat-message assistant-message">
-
-                <div class="chat-avatar">
-                    🤖
+            <div class="metric-card-dashboard">
+                <div class="metric-card-topline">
+                    <span class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 0 12c3.3 0 6-2.7 6-6 0-1.7-.7-3.2-1.8-4.3A6 6 0 0 0 12 3Z"/><path d="M8 16v5M16 16v5M5 21h14"/></svg></span>
+                    <span class="card-kicker">Prediction confidence</span>
                 </div>
-
-                <div class="chat-bubble">
-
-                    Hi! I'm your AI Health Assistant.
-
-                    You can ask me about your prediction,
-                    risk score, SHAP factors, or lifestyle
-                    recommendations.
-
-                </div>
-
+                <strong>{{ confidence }}%</strong>
+                <div class="progress"><span style="width: {{ confidence }}%; background: {{ color }};"></span></div>
+                <p>Confidence of the Random Forest prediction.</p>
             </div>
 
+            <div class="metric-card-dashboard">
+                <div class="metric-card-topline">
+                    <span class="metric-icon teal"><svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg></span>
+                    <span class="card-kicker">Risk score</span>
+                </div>
+                <strong>{{ score }}<small>/100</small></strong>
+                <div class="progress"><span style="width: {{ score }}%; background: {{ color }};"></span></div>
+                <p>Overall model-based risk indicator.</p>
+            </div>
+        </section>
+
+        <section class="analytics-grid">
+            <article class="panel shap-panel">
+                <div class="panel-header">
+                    <div>
+                        <span class="panel-kicker">Explainable AI</span>
+                        <h2>SHAP feature impact</h2>
+                        <p>How each lifestyle factor influenced this prediction.</p>
+                    </div>
+                    <span class="xai-badge">SHAP • XAI</span>
+                </div>
+
+                <div class="legend">
+                    <span class="increase"><i></i>Increased influence</span>
+                    <span class="decrease"><i></i>Reduced influence</span>
+                </div>
+
+                <div id="shapChart" class="shap-chart">
+                    {% for item in feature_impact %}
+                    <div class="shap-row">
+                        <div class="shap-name">{{ item.display_name }}</div>
+                        <div class="shap-track">
+                            <div class="shap-zero"></div>
+                            {% if item.value >= 0 %}
+                            <div class="shap-bar positive" data-value="{{ item.absolute }}" data-max=""></div>
+                            {% else %}
+                            <div class="shap-bar negative" data-value="{{ item.absolute }}" data-max=""></div>
+                            {% endif %}
+                        </div>
+                        <div class="shap-value {% if item.value >= 0 %}positive-text{% else %}negative-text{% endif %}">
+                            {% if item.value >= 0 %}+{% endif %}{{ "%.3f"|format(item.value) }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="shap-info">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                    <div><strong>How to read this chart</strong><p>Positive values push the prediction toward higher risk. Negative values reduce it. Larger bars indicate stronger influence.</p></div>
+                </div>
+            </article>
+
+            <div class="side-stack">
+                <article class="panel factors-panel">
+                    <div class="panel-header">
+                        <div><span class="panel-kicker">Key factors</span><h2>What influenced your result</h2></div>
+                    </div>
+                    <div class="factor-list">
+                        {% for reason in reasons %}
+                        <div class="factor">
+                            <span class="factor-number">{{ loop.index }}</span>
+                            <p>{{ reason }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </article>
+
+                <article class="panel insight-panel">
+                    <div class="panel-header">
+                        <div><span class="panel-kicker">Health intelligence</span><h2>Lifestyle insights</h2></div>
+                    </div>
+                    <div class="insight-content">
+                        <span class="insight-icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/></svg></span>
+                        <p>Your result reflects the interaction of sleep, activity, body, and blood pressure factors—not a single measurement alone.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="panel recommendation-panel">
+            <div class="panel-header">
+                <div><span class="panel-kicker">Personalized guidance</span><h2>Recommendations for your health</h2><p>Practical steps based on the factors identified by the model.</p></div>
+            </div>
+            <div class="recommendation-grid">
+                {% for tip in tips %}
+                <div class="recommendation">
+                    <span class="recommendation-icon">
+                        {% if 'sleep' in tip|lower %}<svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 0 12c3.3 0 6-2.7 6-6 0-1.7-.7-3.2-1.8-4.3A6 6 0 0 0 12 3Z"/></svg>
+                        {% elif 'exercise' in tip|lower or 'activity' in tip|lower %}<svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m8 21 3-7 4 3 2 4M6 8l4-2 3 4 4 1"/></svg>
+                        {% elif 'nutrition' in tip|lower or 'diet' in tip|lower %}<svg viewBox="0 0 24 24"><path d="M12 21c5 0 8-4 8-9-5 0-8 2-8 9ZM12 21C7 21 4 17 4 12c5 0 8 2 8 9Z"/></svg>
+                        {% elif 'blood pressure' in tip|lower %}<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/></svg>
+                        {% else %}<svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>{% endif %}
+                    </span>
+                    <p>{{ tip }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel chatbot-panel">
+            <div class="panel-header chat-panel-header">
+                <div class="assistant-title">
+                    <span class="ai-avatar"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/></svg></span>
+                    <div><span class="panel-kicker">Groq AI</span><h2>AI Health Assistant</h2><p>Ask questions about your prediction and lifestyle.</p></div>
+                </div>
+                <span class="online-pill"><i></i>Online</span>
+            </div>
+
+            <div class="chat-suggestions">
+                <button type="button" class="suggestion-btn" onclick="askSuggestedQuestion('Why did I get this prediction?')">Why did I get this prediction?</button>
+                <button type="button" class="suggestion-btn" onclick="askSuggestedQuestion('What lifestyle changes should I make?')">What changes should I make?</button>
+                <button type="button" class="suggestion-btn" onclick="askSuggestedQuestion('Can you explain my SHAP factors simply?')">Explain my SHAP factors</button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+                <div class="chat-message assistant-message">
+                    <div class="chat-avatar"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 3v4M8 12h.01M16 12h.01M9 16h6"/></svg></div>
+                    <div class="chat-bubble">Hi! I'm your AI Health Assistant. Ask me about your prediction, risk score, SHAP factors, or lifestyle recommendations.</div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" class="chat-input" placeholder="Ask a question about your results..." autocomplete="off" aria-label="Ask the AI Health Assistant">
+                <button type="button" id="chatSendBtn" class="chat-send-btn" onclick="sendChatMessage()">
+                    <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+                    <span>Send</span>
+                </button>
+            </div>
+            <div class="chat-disclaimer">AI-generated information is for educational purposes and is not a medical diagnosis.</div>
+        </section>
+
+        <div class="bottom-action">
+            <a class="button button-primary" href="/">Start a new assessment</a>
+            <p class="disclaimer">This system provides AI-based health risk assessment for educational and awareness purposes. The prediction should not be considered a medical diagnosis or substitute for professional medical advice.</p>
         </div>
+    </main>
 
-
-        <!-- ================================================= -->
-        <!-- CHAT INPUT -->
-        <!-- ================================================= -->
-
-        <div class="chat-input-area">
-
-            <input
-                type="text"
-                id="chatInput"
-                class="chat-input"
-                placeholder="Ask a question about your results..."
-                autocomplete="off">
-
-            <button
-                type="button"
-                id="chatSendBtn"
-                class="chat-send-btn"
-                onclick="sendChatMessage()">
-
-                Send
-
-            </button>
-
-        </div>
-
-
-        <!-- DISCLAIMER -->
-
-        <div class="chat-disclaimer">
-
-            AI-generated information is for educational purposes
-            and is not a medical diagnosis.
-
-        </div>
-
-    </div>
-
-
-    <!-- ================================================= -->
-    <!-- BOTTOM ACTION -->
-    <!-- ================================================= -->
-
-    <div class="bottom-action">
-
-        <a href="/">
-
-            <button
-                type="button"
-                class="new-btn">
-
-                ← New Assessment
-
-            </button>
-
-        </a>
-
-
-        <p class="disclaimer">
-
-            ⚠ This system provides AI-based health risk
-            assessment for educational and awareness
-            purposes. The prediction should not be
-            considered a medical diagnosis or substitute
-            for professional medical advice.
-
-        </p>
-
-    </div>
-
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- PASS FLASK DATA TO JAVASCRIPT -->
-<!-- ================================================= -->
-
-<script>
-
-    window.predictionContext = {
-        prediction: {{ prediction|tojson }},
-        risk: {{ risk|tojson }},
-        confidence: {{ confidence|tojson }},
-        score: {{ score|tojson }},
-        reasons: {{ reasons|tojson }},
-        tips: {{ tips|tojson }}
-    };
-
-</script>
-
-
-<!-- ================================================= -->
-<!-- RESULT JAVASCRIPT -->
-<!-- ================================================= -->
-
-<script src="{{ url_for('static', filename='result.js') }}"></script>
-
-
+    <script>
+        window.predictionContext = {
+            prediction: {{ prediction|tojson }},
+            risk: {{ risk|tojson }},
+            confidence: {{ confidence|tojson }},
+            score: {{ score|tojson }},
+            reasons: {{ reasons|tojson }},
+            tips: {{ tips|tojson }}
+        };
+    </script>
+    <script src="{{ url_for('static', filename='result.js') }}"></script>
 </body>
-
 </html>

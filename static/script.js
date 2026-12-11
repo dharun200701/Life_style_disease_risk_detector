@@ -11,10 +11,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             button.innerHTML = `
                 <span>
-                    <i class="fa-solid fa-spinner fa-spin"></i>
+                    <span class="loading-spinner" aria-hidden="true"></span>
                     Analyzing Health Data...
                 </span>
-                <i class="fa-solid fa-hourglass-half"></i>
+                <span aria-hidden="true">•••</span>
             `;
 
         });

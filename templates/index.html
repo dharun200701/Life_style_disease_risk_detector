@@ -3,518 +3,309 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Sleep Health AI</title>
-
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <meta name="description" content="LifeStyle AI analyzes lifestyle patterns and provides explainable sleep health predictions.">
+    <title>LifeStyle AI | Health Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-<!-- ================= NAVBAR ================= -->
-
-<nav class="navbar">
-
-    <div class="logo">
-        <div class="logo-icon">
-            <i class="fa-solid fa-bed"></i>
-        </div>
-
-        <div>
-            <h2>Sleep Health AI</h2>
-            <span>Machine Learning Prediction System</span>
-        </div>
-    </div>
-
-    <div class="nav-actions">
-
-        <a href="/download-model" class="download-btn">
-            <i class="fa-solid fa-download"></i>
-            Download Trained Model
-        </a>
-
-    </div>
-
-</nav>
-
-
-<!-- ================= MAIN ================= -->
-
-<main class="main-container">
-
-    <!-- HERO -->
-
-    <section class="hero">
-
-        <div class="hero-text">
-
-            <span class="badge">
-                <i class="fa-solid fa-robot"></i>
-                AI Powered Healthcare
-            </span>
-
-            <h1>
-                Lifestyle Disease
-                <span>Prediction System</span>
-            </h1>
-
-            <p>
-                Analyze lifestyle and health-related factors using
-                Machine Learning to identify potential sleep disorder
-                risks and understand the factors influencing the prediction.
-            </p>
-
-            <div class="hero-features">
-
-                <div>
-                    <i class="fa-solid fa-brain"></i>
-                    <span>Random Forest</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-chart-column"></i>
-                    <span>SHAP Explainability</span>
-                </div>
-
-                <div>
-                    <i class="fa-solid fa-shield-heart"></i>
-                    <span>Risk Analysis</span>
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <div class="hero-card">
-
-            <div class="hero-card-icon">
-                <i class="fa-solid fa-heart-pulse"></i>
-            </div>
-
-            <h3>AI Health Assessment</h3>
-
-            <p>
-                Enter your lifestyle information to generate
-                a personalized sleep disorder risk assessment.
-            </p>
-
-            <div class="model-status">
-
-                <span class="status-dot"></span>
-
-                <span>Model Ready</span>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= FORM CARD ================= -->
-
-    <section class="assessment-card">
-
-        <div class="section-heading">
-
-            <div class="heading-icon">
-                <i class="fa-solid fa-clipboard-list"></i>
-            </div>
-
-            <div>
-                <h2>Health Assessment</h2>
-
-                <p>
-                    Enter your lifestyle and health information
-                    accurately for better prediction.
-                </p>
-            </div>
-
-        </div>
-
-
-        <form action="/predict" method="POST" id="predictionForm">
-
-
-            <!-- PERSONAL INFORMATION -->
-
-            <div class="form-section">
-
-                <h3>
-                    <i class="fa-solid fa-user"></i>
-                    Personal Information
-                </h3>
-
-
-                <div class="form-grid">
-
-                    <div class="input-group">
-
-                        <label>
-                            Age
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-calendar"></i>
-
-                            <input
-                                type="number"
-                                name="Age"
-                                min="1"
-                                max="120"
-                                placeholder="Enter your age"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="input-group">
-
-                        <label>
-                            Gender
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-venus-mars"></i>
-
-                            <select name="Gender" required>
-
-                                <option value="" disabled selected>
-                                    Select gender
-                                </option>
-
-                                <option value="Male">
-                                    Male
-                                </option>
-
-                                <option value="Female">
-                                    Female
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- SLEEP INFORMATION -->
-
-            <div class="form-section">
-
-                <h3>
-                    <i class="fa-solid fa-moon"></i>
-                    Sleep & Activity
-                </h3>
-
-
-                <div class="form-grid">
-
-
-                    <div class="input-group">
-
-                        <label>
-                            Sleep Duration
-                            <span>(hours)</span>
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-bed"></i>
-
-                            <input
-                                type="number"
-                                step="0.1"
-                                name="Sleep Duration"
-                                min="0"
-                                max="24"
-                                placeholder="e.g. 7.5"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="input-group">
-
-                        <label>
-                            Physical Activity Level
-                            <span>(minutes/day)</span>
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-person-running"></i>
-
-                            <input
-                                type="number"
-                                name="Physical Activity Level"
-                                min="0"
-                                max="1000"
-                                placeholder="e.g. 45"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-
-            <!-- BODY INFORMATION -->
-
-            <div class="form-section">
-
-                <h3>
-                    <i class="fa-solid fa-weight-scale"></i>
-                    Body & Blood Pressure
-                </h3>
-
-
-                <div class="form-grid">
-
-
-                    <div class="input-group">
-
-                        <label>
-                            BMI Category
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-weight-scale"></i>
-
-                            <select name="BMI Category" required>
-
-                                <option value="" disabled selected>
-                                    Select BMI category
-                                </option>
-
-                                <option value="Normal">
-                                    Normal
-                                </option>
-
-                                <option value="Overweight">
-                                    Overweight
-                                </option>
-
-                                <option value="Obese">
-                                    Obese
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="input-group">
-
-                        <label>
-                            Systolic Blood Pressure
-                            <span>(mmHg)</span>
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-heart-pulse"></i>
-
-                            <input
-                                type="number"
-                                name="Systolic"
-                                min="50"
-                                max="250"
-                                placeholder="e.g. 120"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="input-group">
-
-                        <label>
-                            Diastolic Blood Pressure
-                            <span>(mmHg)</span>
-                        </label>
-
-                        <div class="input-wrapper">
-
-                            <i class="fa-solid fa-heart-pulse"></i>
-
-                            <input
-                                type="number"
-                                name="Diastolic"
-                                min="30"
-                                max="180"
-                                placeholder="e.g. 80"
-                                required
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                </div>
-
-            </div>
-
-
-            <!-- INFORMATION BOX -->
-
-            <div class="info-box">
-
-                <div class="info-icon">
-                    <i class="fa-solid fa-lightbulb"></i>
-                </div>
-
-                <div>
-
-                    <strong>
-                        How does the prediction work?
-                    </strong>
-
-                    <p>
-                        Your information is analyzed by a trained
-                        Random Forest machine learning model.
-                        SHAP (SHapley Additive exPlanations) is then
-                        used to identify which features contributed
-                        most to the prediction.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- BUTTON -->
-
-            <button type="submit" class="predict-btn" id="predictBtn">
-
-                <span>
-                    <i class="fa-solid fa-magnifying-glass-chart"></i>
-                    Analyze My Health
+    <header class="site-header">
+        <nav class="navbar" aria-label="Primary navigation">
+            <a class="brand" href="/" aria-label="LifeStyle AI home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg>
                 </span>
+                <span><strong>LifeStyle AI</strong><small>Health intelligence</small></span>
+            </a>
 
-                <i class="fa-solid fa-arrow-right"></i>
-
-            </button>
-
-
-        </form>
-
-    </section>
-
-
-    <!-- ================= MODEL INFORMATION ================= -->
-
-    <section class="model-section">
-
-        <div class="model-card">
-
-            <div class="model-card-icon">
-                <i class="fa-solid fa-tree"></i>
+            <div class="nav-links">
+                <a class="active" href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
             </div>
 
+            <div class="nav-actions">
+                <a class="download-link" href="/download-model">Download model</a>
+                <a class="button button-primary nav-cta" href="#assessment">Start assessment</a>
+            </div>
+
+            <details class="mobile-menu">
+                <summary aria-label="Open navigation">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                </summary>
+                <div class="mobile-menu-panel">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="/download-model">Download model</a>
+                    <a class="button button-primary" href="#assessment">Start assessment</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section-shell" id="home">
+            <div class="hero-copy reveal">
+                <span class="eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    AI-powered health intelligence
+                </span>
+                <h1>Understand Your Health.<br><span>Predict Smarter.</span> Live Better.</h1>
+                <p>An AI-powered health intelligence platform that analyzes your lifestyle patterns and provides explainable sleep health predictions.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary button-large" href="#assessment">
+                        Start Health Assessment
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                    <a class="button button-secondary button-large" href="#features">Explore Features</a>
+                </div>
+                <div class="trust-row">
+                    <span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Explainable AI</span>
+                    <span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Private processing</span>
+                    <span><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>Instant results</span>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal" aria-label="AI health assessment visualization">
+                <div class="health-orbit orbit-one"></div>
+                <div class="health-orbit orbit-two"></div>
+                <div class="visual-core">
+                    <span class="pulse-ring"></span>
+                    <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg>
+                </div>
+                <div class="metric-card metric-card-top">
+                    <span class="metric-icon teal"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8h14M7 16h10"/></svg></span>
+                    <span><small>Sleep pattern</small><strong>AI analyzed</strong></span>
+                    <span class="metric-status">Ready</span>
+                </div>
+                <div class="metric-card metric-card-left">
+                    <span class="metric-icon blue"><svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg></span>
+                    <span><small>Health factors</small><strong>7 inputs</strong></span>
+                </div>
+                <div class="metric-card metric-card-bottom">
+                    <span class="metric-icon mint"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></span>
+                    <span><small>Explainability</small><strong>SHAP insights</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="assessment-section section-shell" id="assessment">
+            <div class="section-heading reveal">
+                <span class="section-kicker">Personal health assessment</span>
+                <h2>Tell us about your health patterns</h2>
+                <p>Complete the assessment to receive an explainable AI-powered sleep health prediction.</p>
+            </div>
+
+            <div class="assessment-layout">
+                <aside class="assessment-aside reveal">
+                    <span class="aside-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg>
+                    </span>
+                    <h3>Your health, clearly understood</h3>
+                    <p>Our model evaluates your lifestyle inputs and highlights the factors that influence your result.</p>
+                    <ul>
+                        <li><span>01</span>Enter accurate health details</li>
+                        <li><span>02</span>Receive an instant prediction</li>
+                        <li><span>03</span>Understand every key factor</li>
+                    </ul>
+                    <div class="privacy-note">
+                        <svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M5 10h14v11H5z"/><path d="M12 15v2"/></svg>
+                        <span><strong>Privacy focused</strong>Your data is processed for this assessment only.</span>
+                    </div>
+                </aside>
+
+                <form action="/predict" method="POST" id="predictionForm" class="assessment-card reveal">
+                    <div class="form-card-heading">
+                        <div>
+                            <span class="form-step">Health profile</span>
+                            <h3>Health assessment</h3>
+                        </div>
+                        <span class="secure-pill">
+                            <svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2M5 10h14v11H5z"/></svg>
+                            Secure
+                        </span>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+                            <div><h4>Personal information</h4><p>Basic details used by the prediction model.</p></div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="age">Age</label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+                                    <input id="age" type="number" name="Age" min="1" max="120" placeholder="Enter your age" required>
+                                </div>
+                                <small>Age in years</small>
+                            </div>
+                            <div class="field">
+                                <label for="gender">Gender</label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M8 17h8"/></svg>
+                                    <select id="gender" name="Gender" required>
+                                        <option value="" disabled selected>Select gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                    </select>
+                                </div>
+                                <small>Choose your recorded gender</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 0 12c3.3 0 6-2.7 6-6 0-1.7-.7-3.2-1.8-4.3A6 6 0 0 0 12 3Z"/><path d="M8 16v5M16 16v5M5 21h14"/></svg></span>
+                            <div><h4>Sleep & activity</h4><p>Daily patterns that influence sleep health.</p></div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="sleep-duration">Sleep duration <em>hours</em></label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 0 12c3.3 0 6-2.7 6-6 0-1.7-.7-3.2-1.8-4.3A6 6 0 0 0 12 3Z"/></svg>
+                                    <input id="sleep-duration" type="number" step="0.1" name="Sleep Duration" min="0" max="24" placeholder="e.g. 7.5" required>
+                                </div>
+                                <small>Average hours per night</small>
+                            </div>
+                            <div class="field">
+                                <label for="activity">Physical activity <em>minutes/day</em></label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m8 21 3-7 4 3 2 4M6 8l4-2 3 4 4 1"/></svg>
+                                    <input id="activity" type="number" name="Physical Activity Level" min="0" max="1000" placeholder="e.g. 45" required>
+                                </div>
+                                <small>Average active minutes per day</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="form-section-title">
+                            <span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg></span>
+                            <div><h4>Body & blood pressure</h4><p>Health measurements for a complete analysis.</p></div>
+                        </div>
+                        <div class="form-grid form-grid-three">
+                            <div class="field">
+                                <label for="bmi">BMI category</label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><path d="M6 7h12l2 14H4L6 7ZM9 7a3 3 0 0 1 6 0"/></svg>
+                                    <select id="bmi" name="BMI Category" required>
+                                        <option value="" disabled selected>Select BMI category</option>
+                                        <option value="Normal">Normal</option>
+                                        <option value="Overweight">Overweight</option>
+                                        <option value="Obese">Obese</option>
+                                    </select>
+                                </div>
+                                <small>Your current BMI category</small>
+                            </div>
+                            <div class="field">
+                                <label for="systolic">Systolic <em>mmHg</em></label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/></svg>
+                                    <input id="systolic" type="number" name="Systolic" min="50" max="250" placeholder="e.g. 120" required>
+                                </div>
+                                <small>Upper blood pressure number</small>
+                            </div>
+                            <div class="field">
+                                <label for="diastolic">Diastolic <em>mmHg</em></label>
+                                <div class="input-shell">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/></svg>
+                                    <input id="diastolic" type="number" name="Diastolic" min="30" max="180" placeholder="e.g. 80" required>
+                                </div>
+                                <small>Lower blood pressure number</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                        <p><strong>How it works:</strong> A trained Random Forest model analyzes your inputs, then SHAP explains which factors influenced the prediction.</p>
+                    </div>
+
+                    <button type="submit" class="button button-primary predict-btn" id="predictBtn">
+                        <span><svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/></svg>Analyze My Health</span>
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="features-section" id="features">
+            <div class="section-shell">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">Built for clarity</span>
+                    <h2>Health intelligence you can understand</h2>
+                    <p>Advanced technology translated into clear, actionable health insights.</p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature-card reveal">
+                        <span class="feature-icon blue"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 0 12c3.3 0 6-2.7 6-6 0-1.7-.7-3.2-1.8-4.3A6 6 0 0 0 12 3Z"/><path d="M8 16v5M16 16v5M5 21h14"/></svg></span>
+                        <h3>AI Health Prediction</h3>
+                        <p>Random Forest analysis turns your health patterns into a focused sleep health prediction.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <span class="feature-icon teal"><svg viewBox="0 0 24 24"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2"/><path d="m4 7 5-4 5 3 6-4"/></svg></span>
+                        <h3>Explainable AI with SHAP</h3>
+                        <p>See exactly which factors increase or reduce your predicted health risk.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <span class="feature-icon mint"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg></span>
+                        <h3>Personalized Insights</h3>
+                        <p>Receive practical recommendations shaped by the factors most relevant to you.</p>
+                    </article>
+                    <article class="feature-card reveal">
+                        <span class="feature-icon cyan"><svg viewBox="0 0 24 24"><path d="M5 18v-7a7 7 0 0 1 14 0v7"/><path d="M5 15h3v5H5zM16 15h3v5h-3z"/><path d="M12 3v3"/></svg></span>
+                        <h3>Groq AI Health Assistant</h3>
+                        <p>Ask natural-language questions and get clear context-aware guidance about your result.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="about-section section-shell" id="about">
+            <div class="about-card reveal">
+                <div>
+                    <span class="section-kicker">Responsible AI</span>
+                    <h2>Designed for insight, not diagnosis</h2>
+                    <p>LifeStyle AI combines predictive modeling with transparent explanations to support health awareness and informed conversations with medical professionals.</p>
+                </div>
+                <div class="about-stats">
+                    <span><strong>Random Forest</strong><small>Prediction engine</small></span>
+                    <span><strong>SHAP</strong><small>Feature explainability</small></span>
+                    <span><strong>Groq AI</strong><small>Health assistant</small></span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="section-shell footer-grid">
             <div>
-
-                <h3>Random Forest Classifier</h3>
-
-                <p>
-                    The proposed system uses Random Forest as the
-                    final prediction model because of its strong
-                    classification performance and ability to handle
-                    multiple lifestyle and health features.
-                </p>
-
+                <a class="brand footer-brand" href="/">
+                    <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-11a4 4 0 0 1 7-2.7A4 4 0 0 1 19 10c0 6.4-7 11-7 11Z"/><path d="M8.2 12h2.1l1.2-2.7 2 5.2 1.2-2.5h2"/></svg></span>
+                    <span><strong>LifeStyle AI</strong><small>Health intelligence</small></span>
+                </a>
+                <p>AI-powered health awareness for clearer, more explainable sleep health insights.</p>
             </div>
-
+            <div class="footer-links">
+                <strong>Explore</strong>
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="/download-model">Download model</a>
+                <a href="https://github.com/dharun200701/Life_style_disease_risk_detector" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            </div>
+            <div class="footer-disclaimer">
+                <strong>Medical disclaimer</strong>
+                <p>This system is for educational and health-awareness purposes only. It does not provide a medical diagnosis or replace professional medical advice.</p>
+                <small>&copy; 2026 LifeStyle AI. All rights reserved.</small>
+            </div>
         </div>
-
-
-        <div class="model-card">
-
-            <div class="model-card-icon shap-icon">
-                <i class="fa-solid fa-chart-simple"></i>
-            </div>
-
-            <div>
-
-                <h3>Explainable AI with SHAP</h3>
-
-                <p>
-                    SHAP explains individual predictions by showing
-                    how each input feature increases or decreases
-                    the predicted sleep disorder risk.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <div class="model-card">
-
-            <div class="model-card-icon security-icon">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-
-            <div>
-
-                <h3>Privacy Focused</h3>
-
-                <p>
-                    User information is processed during the prediction
-                    process and is not permanently stored by the system.
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ================= DISCLAIMER ================= -->
-
-    <footer>
-
-        <i class="fa-solid fa-triangle-exclamation"></i>
-
-        This system is developed for educational and health-awareness
-        purposes. Predictions should not be considered a medical
-        diagnosis or a replacement for professional medical advice.
-
     </footer>
 
-</main>
-
-
-<script src="{{ url_for('static', filename='script.js') }}"></script>
-
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
